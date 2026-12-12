@@ -12,7 +12,6 @@ tests
 Dockerfile
 .dockerignore
 environment.yml
-requirements.txt
 # learner's personal progress stays out of the image
 progress/*.json
 # run-time artefacts
