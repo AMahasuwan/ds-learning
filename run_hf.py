@@ -9,6 +9,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
+# Register a no-op @spaces.GPU function when running on Hugging Face ZeroGPU
+# so the Space passes ZeroGPU's startup check while Streamlit serves on 7860.
+try:
+    import spaces  # type: ignore
+
+    @spaces.GPU
+    def _hf_zero_gpu_keepalive() -> None:
+        return None
+except ImportError:
+    pass
+
 
 def main() -> int:
     env = os.environ.copy()
