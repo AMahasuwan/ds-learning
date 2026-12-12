@@ -199,12 +199,19 @@ param_legend([(r"w(s)", "Shapley weight of one coalition of size s (sums to 1 ov
               (r"E[f]", "average log-odds over the background dies (phi_0)", f"{v0[0]:.3f}", 2)])
 @st.cache_data(show_spinner=False)
 def lib_check(i_, nbg_):
+    import importlib.util
+    if importlib.util.find_spec("shap") is None:
+        return None
     import shap
     Bq = X[tr][np.random.default_rng(0).choice(tr.sum(), int(nbg_), replace=False)]
     return shap.TreeExplainer(model, data=Bq, feature_perturbation="interventional").shap_values(X[i_][None])[0]
-diff = float(np.abs(lib_check(i_die, n_bg) - phi0).max())
-st.success(f"From-scratch enumeration vs shap.TreeExplainer (interventional, same background): max difference "
-           f"{diff:.1e} log-odds.")
+ref_phi = lib_check(i_die, n_bg)
+if ref_phi is not None:
+    diff = float(np.abs(ref_phi - phi0).max())
+    st.success(f"From-scratch enumeration vs shap.TreeExplainer (interventional, same background): max difference "
+               f"{diff:.1e} log-odds.")
+else:
+    st.info("`shap` is not installed in this environment; showing exact from-scratch Shapley enumeration.")
 fig, ax = new_figure(f"Waterfall of die {i_die}: from E[f] to f(x) in log-odds", "log-odds", "", figsize=(9, 3.4))
 order = np.argsort(-np.abs(phi0))
 cum = v0[0]

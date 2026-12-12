@@ -91,10 +91,14 @@ def ap_curve(fs: str, depth: int):
     return {k: average_precision_score(yv, v) for k, v in margins.items()}
 @st.cache_data
 def shap_values(fs: str, depth: int):
-    import shap
+    import importlib.util
     m, _, Z, _, _ = fit_xgb(fs, depth)
-    ex = shap.TreeExplainer(m[-1])
-    return ex.shap_values(Z), float(np.ravel(ex.expected_value)[0])
+    if importlib.util.find_spec("shap") is not None:
+        import shap
+        ex = shap.TreeExplainer(m[-1])
+        return ex.shap_values(Z), float(np.ravel(ex.expected_value)[0])
+    c = m[-1].get_booster().predict(xgb.DMatrix(Z), pred_contribs=True)
+    return c[:, :-1], float(c[0, -1])
 def sigmoid(z):
     return 1 / (1 + np.exp(-z))
 # ---------------------------------------------------------------- step 1
