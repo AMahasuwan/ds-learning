@@ -1,0 +1,66 @@
+{
+ "checks": {
+  "m47: Bayesian logistic (Laplace)": {
+   "val_ap_registry": 0.48285950278877704,
+   "val_ap_refit": 0.48285950278877704,
+   "ok": true,
+   "max_abs_diff_vs_registry": 0.0,
+   "seconds": 0.8
+  },
+  "m48: lightgbm + neighbours": {
+   "val_ap_registry": 0.3975707728459181,
+   "val_ap_refit": 0.3975707728459181,
+   "ok": true,
+   "max_abs_diff_vs_registry": 0.0,
+   "seconds": 0.3
+  },
+  "m49: svm rbf platt": {
+   "val_ap_registry": 0.45957738447034696,
+   "val_ap_refit": 0.45957738447034696,
+   "ok": true,
+   "max_abs_diff_vs_registry": 0.0,
+   "seconds": 3.6
+  },
+  "m50: xgboost + anomaly scores": {
+   "val_ap_registry": 0.3517598487256131,
+   "val_ap_refit": 0.3517598487256131,
+   "ok": true,
+   "max_abs_diff_vs_registry": 0.0,
+   "seconds": 2.7
+  },
+  "m51: keras MLP seed ensemble": {
+   "val_ap_registry": 0.4581875155885113,
+   "val_ap_refit": 0.4577900866157091,
+   "ok": true,
+   "max_abs_diff_vs_registry": 0.013109936337840356,
+   "seconds": 35.3
+  },
+  "m46: logistic top-k": {
+   "val_ap_registry": 0.11838750470627214,
+   "val_ap_refit": 0.11838750470627214,
+   "ok": true,
+   "max_abs_diff_vs_registry": 0.0,
+   "seconds": 0.0
+  },
+  "m46: no screen": {
+   "val_ap_registry": 0.013144058885383806,
+   "val_ap_refit": 0.013144058885383806,
+   "ok": true,
+   "max_abs_diff_vs_registry": 0.0,
+   "seconds": 0.0
+  },
+  "m46: single limit": {
+   "val_ap_registry": 0.11761207736280213,
+   "val_ap_refit": 0.11761207736280213,
+   "ok": true,
+   "max_abs_diff_vs_registry": 0.0,
+   "seconds": 0.1
+  }
+ },
+ "device": "/physical_device:GPU:0",
+ "tf": "2.21.0",
+ "seconds": 44.9,
+ "test_scored_at": "2026-11-30T23:37:52",
+ "ap_tol": 0.005,
+ "note": "the same fitted models scored the validation lots (checked) and then the test lots once"
+}

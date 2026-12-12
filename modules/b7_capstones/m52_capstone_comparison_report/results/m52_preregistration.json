@@ -1,0 +1,160 @@
+{
+ "module": "m52_capstone_comparison_report",
+ "created": "2026-11-30T23:37:08",
+ "selection_rule": "For each capstone module m47-m51: the model with the lowest validation cost at its own validation threshold (ties: higher validation AP). Plus all three m46 baselines. Thresholds are the ones saved in the registry (chosen on the validation lots L11-L13). Nothing is re-tuned after this file is written.",
+ "test_lots": [
+  "L14",
+  "L15",
+  "L16"
+ ],
+ "cost": "20 x escapes + 1 x overkill",
+ "dppm_target": 4000,
+ "primary_metric": "test cost at the frozen threshold",
+ "finalists": [
+  {
+   "key": "m47: Bayesian logistic (Laplace)",
+   "module_id": "m47_capstone_linear_probabilistic",
+   "model_name": "Bayesian logistic (Laplace)",
+   "family": "linear / probabilistic (m47)",
+   "threshold": 0.09583807932540896,
+   "val": {
+    "auc": 0.9478103356419819,
+    "ap": 0.48285950278877704,
+    "cost": 570.0,
+    "escapes": 22.0,
+    "overkill": 130.0,
+    "dppm": 3983.3423863842113,
+    "capture": 0.7066666666666667,
+    "reject_rate": 0.03207150368033649
+   },
+   "val_pred_sha256": "5c67e71c4cf6835f"
+  },
+  {
+   "key": "m48: lightgbm + neighbours",
+   "module_id": "m48_capstone_trees_boosting",
+   "model_name": "lightgbm + neighbours",
+   "family": "trees / boosting (m48)",
+   "threshold": 0.017842821581281077,
+   "val": {
+    "auc": 0.9448197478245427,
+    "ap": 0.3975707728459181,
+    "cost": 649.0,
+    "escapes": 12.0,
+    "overkill": 409.0,
+    "dppm": 2292.701566679404,
+    "capture": 0.84,
+    "reject_rate": 0.08271994391868209
+   },
+   "val_pred_sha256": "2310e4dfa792ec08"
+  },
+  {
+   "key": "m49: svm rbf platt",
+   "module_id": "m49_capstone_kernels_neighbours",
+   "model_name": "svm rbf platt",
+   "family": "SVM / kNN (m49)",
+   "threshold": 0.08614629281684384,
+   "val": {
+    "auc": 0.925195051204641,
+    "ap": 0.45957738447034696,
+    "cost": 662.0,
+    "escapes": 23.0,
+    "overkill": 202.0,
+    "dppm": 4218.635363169479,
+    "capture": 0.6933333333333334,
+    "reject_rate": 0.04451454609183316
+   },
+   "val_pred_sha256": "f107680b460945cd"
+  },
+  {
+   "key": "m50: xgboost + anomaly scores",
+   "module_id": "m50_capstone_unsupervised_anomaly",
+   "model_name": "xgboost + anomaly scores",
+   "family": "anomaly / hybrid (m50)",
+   "threshold": 0.06104461848735809,
+   "val": {
+    "auc": 0.9306860829929557,
+    "ap": 0.3517598487256131,
+    "cost": 644.0,
+    "escapes": 24.0,
+    "overkill": 164.0,
+    "dppm": 4370.78856310326,
+    "capture": 0.68,
+    "reject_rate": 0.037679635471433576
+   },
+   "val_pred_sha256": "23646f7b54eb2941"
+  },
+  {
+   "key": "m51: keras MLP seed ensemble",
+   "module_id": "m51_capstone_deep_learning",
+   "model_name": "keras MLP seed ensemble",
+   "family": "deep learning (m51)",
+   "threshold": 0.085857868472162,
+   "val": {
+    "auc": 0.932248860474753,
+    "ap": 0.4581875155885113,
+    "cost": 686.0,
+    "escapes": 26.0,
+    "overkill": 166.0,
+    "dppm": 4735.020943361865,
+    "capture": 0.6533333333333333,
+    "reject_rate": 0.037679635471433576
+   },
+   "val_pred_sha256": "00b510714884dd96"
+  },
+  {
+   "key": "m46: logistic top-k",
+   "module_id": "m46_capstone_problem_data",
+   "model_name": "logistic top-k",
+   "family": "baseline (m46)",
+   "threshold": 0.03702033048622346,
+   "val": {
+    "auc": 0.6239365417628604,
+    "ap": 0.11838750470627214,
+    "cost": 1157.0,
+    "escapes": 52.0,
+    "overkill": 117.0,
+    "dppm": 9342.436219906576,
+    "capture": 0.30666666666666664,
+    "reject_rate": 0.02453557658604977
+   },
+   "val_pred_sha256": "d5ceb83feb7875d2"
+  },
+  {
+   "key": "m46: no screen",
+   "module_id": "m46_capstone_problem_data",
+   "model_name": "no screen",
+   "family": "baseline (m46)",
+   "threshold": 0.5,
+   "val": {
+    "auc": 0.5,
+    "ap": 0.013144058885383806,
+    "cost": 1500.0,
+    "escapes": 75.0,
+    "overkill": 0.0,
+    "dppm": 13144.058885383807,
+    "capture": 0.0,
+    "reject_rate": 0.0
+   },
+   "val_pred_sha256": "139e3dffee73bb14"
+  },
+  {
+   "key": "m46: single limit",
+   "module_id": "m46_capstone_problem_data",
+   "model_name": "single limit",
+   "family": "baseline (m46)",
+   "threshold": 0.03645767504640082,
+   "val": {
+    "auc": 0.6085147694311255,
+    "ap": 0.11761207736280213,
+    "cost": 1193.0,
+    "escapes": 53.0,
+    "overkill": 133.0,
+    "dppm": 9547.829219960367,
+    "capture": 0.29333333333333333,
+    "reject_rate": 0.027164388363126533
+   },
+   "val_pred_sha256": "ba990ad753f43373"
+  }
+ ],
+ "comparisons": "lot-then-wafer bootstrap CIs (2000 replicates, seed 0); paired cost difference and exact McNemar on reject decisions for the two lowest-validation-cost models"
+}

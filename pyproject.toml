@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dslearn"
+version = "0.1.0"
+description = "Helpers (grader, data, plotting) for the ds_learning self-study course"
+requires-python = ">=3.12"
+dependencies = ["numpy", "matplotlib"]
+
+[tool.setuptools]
+packages = ["dslearn"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

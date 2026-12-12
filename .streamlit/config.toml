@@ -1,0 +1,30 @@
+# ds_learning theme. Tokens: see design-system/ds-learning/MASTER.md ("Project adaptation").
+# Colours mirror dslearn/ui.py TOKENS; contrast is checked by scripts/ui_contrast_check.py.
+[theme]
+base = "light"
+primaryColor = "#0067A3"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#1E293B"
+linkColor = "#0067A3"
+borderColor = "#CBD5E1"
+codeTextColor = "#1E293B"
+codeBackgroundColor = "#F1F5F9"
+font = "Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+codeFont = "'Cascadia Mono', Consolas, 'JetBrains Mono', 'Courier New', monospace"
+baseFontSize = 16
+baseRadius = "medium"
+[theme.sidebar]
+backgroundColor = "#F1F5F9"
+textColor = "#1E293B"
+[client]
+toolbarMode = "minimal"
+# LAN access (phone / other PCs): listen on all interfaces. Firewall: scripts/lan/publish_ds_learning.ps1
+[server]
+address = "0.0.0.0"
+port = 8501
+headless = true
+fileWatcherType = "none"
+runOnSave = false
+[browser]
+gatherUsageStats = false

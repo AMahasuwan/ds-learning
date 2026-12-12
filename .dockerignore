@@ -1,0 +1,19 @@
+# Keep the build context to what the Streamlit site needs at runtime.
+.git
+.gitignore
+.chipagents
+.pytest_cache
+**/__pycache__
+**/*.pyc
+**/.ipynb_checkpoints
+*.egg-info
+dist
+tests
+Dockerfile
+.dockerignore
+environment.yml
+requirements.txt
+# learner's personal progress stays out of the image
+progress/*.json
+# run-time artefacts
+**/*.log

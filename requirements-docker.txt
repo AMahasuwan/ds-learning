@@ -1,0 +1,24 @@
+# Runtime-only dependencies for the Docker image (CPU-only). Versions pinned to the local
+# conda env ds_learning (pip list, 2026-12-01). No Jupyter/pytest/CUDA: the image only serves
+# the Streamlit site. tensorflow without the [and-cuda] extra is the CPU build on Linux;
+# it is needed by page 51 and dslearn/anomaly_m50.py, dl_m51.py, report_m52.py (keras).
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.1
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1
+statsmodels==0.15.0
+streamlit==1.67.0
+plotly==7.2.0
+pyarrow==26.0.1
+# local env has conda-forge xgboost 3.4.2 (not on PyPI); xgboost-cpu is the CPU-only PyPI
+# wheel (no NCCL/CUDA payload) and installs the same `xgboost` module.
+xgboost-cpu==3.4.1
+lightgbm==4.7.0
+umap-learn==0.6.0
+numba==0.68.1
+pynndescent==0.7.0
+shap==0.54.1
+tensorflow==2.21.0
+keras==3.15.1
